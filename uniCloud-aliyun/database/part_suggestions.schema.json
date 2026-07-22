@@ -1,0 +1,50 @@
+{
+  "bsonType": "object",
+  "required": ["name", "number", "domain"],
+  "permission": {
+    "read": true,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "description": "ID，系统自动生成"
+    },
+    "name": {
+      "bsonType": "string",
+      "description": "零件名称",
+      "title": "零件名称",
+      "trim": "both"
+    },
+    "number": {
+      "bsonType": "string",
+      "description": "零件图号",
+      "title": "零件图号",
+      "trim": "both"
+    },
+    "domain": {
+      "bsonType": "string",
+      "description": "所属领域",
+      "title": "领域",
+      "enum": [
+        {
+          "text": "钣金",
+          "value": "sheet"
+        },
+        {
+          "text": "机加",
+          "value": "machining"
+        },
+        {
+          "text": "航电",
+          "value": "avionics"
+        },
+        {
+          "text": "EWIS",
+          "value": "ewis"
+        }
+      ]
+    }
+  }
+}

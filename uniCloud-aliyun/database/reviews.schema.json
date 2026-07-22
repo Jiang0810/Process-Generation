@@ -1,0 +1,105 @@
+{
+  "bsonType": "object",
+  "required": ["userId", "processId", "reviewerId"],
+  "permission": {
+    "read": "doc.userId == auth.uid",
+    "create": "auth.uid != null",
+    "update": "doc.userId == auth.uid",
+    "delete": "doc.userId == auth.uid"
+  },
+  "properties": {
+    "_id": {
+      "description": "审核记录ID，系统自动生成"
+    },
+    "userId": {
+      "bsonType": "string",
+      "description": "提交审核的用户ID（uni-id uid）",
+      "title": "用户ID",
+      "forceDefaultValue": {
+        "$env": "uid"
+      }
+    },
+    "processId": {
+      "bsonType": "string",
+      "description": "关联的工艺记录ID",
+      "title": "工艺记录ID",
+      "trim": "both"
+    },
+    "processPartName": {
+      "bsonType": "string",
+      "description": "工艺零件名称（冗余，便于列表展示）",
+      "title": "零件名称"
+    },
+    "processPartNumber": {
+      "bsonType": "string",
+      "description": "工艺零件图号（冗余，便于列表展示）",
+      "title": "零件图号"
+    },
+    "reviewerId": {
+      "bsonType": "string",
+      "description": "审批人工号或手机号",
+      "title": "审批人标识",
+      "trim": "both"
+    },
+    "reviewerName": {
+      "bsonType": "string",
+      "description": "审批人姓名",
+      "title": "审批人姓名",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "reviewerPhone": {
+      "bsonType": "string",
+      "description": "审批人手机号",
+      "title": "审批人手机号",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "pushMethod": {
+      "bsonType": "string",
+      "description": "推送方式：工号 或 手机号",
+      "title": "推送方式",
+      "defaultValue": "工号"
+    },
+    "remark": {
+      "bsonType": "string",
+      "description": "审核备注",
+      "title": "备注",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "status": {
+      "bsonType": "string",
+      "description": "审核状态",
+      "title": "状态",
+      "defaultValue": "pending",
+      "enum": [
+        {
+          "text": "待审核",
+          "value": "pending"
+        },
+        {
+          "text": "已通过",
+          "value": "approved"
+        },
+        {
+          "text": "已拒绝",
+          "value": "rejected"
+        }
+      ]
+    },
+    "createdAt": {
+      "bsonType": "timestamp",
+      "description": "创建时间",
+      "title": "创建时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    },
+    "updatedAt": {
+      "bsonType": "timestamp",
+      "description": "更新时间",
+      "title": "更新时间"
+    }
+  }
+}

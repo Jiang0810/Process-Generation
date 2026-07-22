@@ -1,0 +1,136 @@
+{
+  "bsonType": "object",
+  "required": ["openid"],
+  "permission": {
+    "read": "doc._id == auth.uid",
+    "create": "auth.uid != null",
+    "update": "doc._id == auth.uid",
+    "delete": "doc._id == auth.uid"
+  },
+  "properties": {
+    "_id": {
+      "description": "用户ID（uni-id uid），系统自动生成"
+    },
+    "openid": {
+      "bsonType": "string",
+      "description": "微信openid，唯一标识",
+      "title": "微信openid"
+    },
+    "nickName": {
+      "bsonType": "string",
+      "description": "微信昵称",
+      "title": "昵称",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "avatarUrl": {
+      "bsonType": "string",
+      "description": "微信头像URL",
+      "title": "头像",
+      "defaultValue": ""
+    },
+    "company": {
+      "bsonType": "string",
+      "description": "企业名称",
+      "title": "企业名称",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "companyAddress": {
+      "bsonType": "string",
+      "description": "企业地址",
+      "title": "企业地址",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "companyCreditCode": {
+      "bsonType": "string",
+      "description": "统一社会信用代码",
+      "title": "信用代码",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "companyIndustry": {
+      "bsonType": "string",
+      "description": "所属行业",
+      "title": "行业",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "contactName": {
+      "bsonType": "string",
+      "description": "联系人姓名",
+      "title": "联系人",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "contactPhone": {
+      "bsonType": "string",
+      "description": "联系人电话",
+      "title": "联系电话",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "companyVerified": {
+      "bsonType": "bool",
+      "description": "企业是否已认证",
+      "title": "认证状态",
+      "defaultValue": false
+    },
+    "companyVerificationStatus": {
+      "bsonType": "string",
+      "description": "企业认证审核状态：pending/approved/rejected",
+      "title": "认证审核状态",
+      "defaultValue": "",
+      "enum": [
+        {
+          "text": "待审核",
+          "value": "pending"
+        },
+        {
+          "text": "已通过",
+          "value": "approved"
+        },
+        {
+          "text": "已拒绝",
+          "value": "rejected"
+        }
+      ]
+    },
+    "stats": {
+      "bsonType": "object",
+      "description": "用户统计数据",
+      "title": "统计",
+      "defaultValue": {
+        "draftCount": 0,
+        "completedCount": 0,
+        "reviewingCount": 0
+      },
+      "properties": {
+        "draftCount": {
+          "bsonType": "int",
+          "description": "草稿数量",
+          "defaultValue": 0
+        },
+        "completedCount": {
+          "bsonType": "int",
+          "description": "已完成工艺数量",
+          "defaultValue": 0
+        },
+        "reviewingCount": {
+          "bsonType": "int",
+          "description": "待审核数量",
+          "defaultValue": 0
+        }
+      }
+    },
+    "createdAt": {
+      "bsonType": "timestamp",
+      "description": "创建时间",
+      "title": "创建时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    }
+  }
+}

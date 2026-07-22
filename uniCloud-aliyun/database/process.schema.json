@@ -1,0 +1,186 @@
+{
+  "bsonType": "object",
+  "required": ["userId", "partNumber", "partName", "domain"],
+  "permission": {
+    "read": "doc.userId == auth.uid",
+    "create": "auth.uid != null",
+    "update": "doc.userId == auth.uid",
+    "delete": "doc.userId == auth.uid"
+  },
+  "properties": {
+    "_id": {
+      "description": "工艺记录ID，系统自动生成"
+    },
+    "userId": {
+      "bsonType": "string",
+      "description": "用户ID（uni-id uid）",
+      "title": "用户ID",
+      "forceDefaultValue": {
+        "$env": "uid"
+      }
+    },
+    "openid": {
+      "bsonType": "string",
+      "description": "微信openid",
+      "title": "微信openid"
+    },
+    "partNumber": {
+      "bsonType": "string",
+      "description": "零件图号，如 FS-2024-001",
+      "title": "零件图号",
+      "trim": "both"
+    },
+    "partName": {
+      "bsonType": "string",
+      "description": "零件名称，如 前机身蒙皮",
+      "title": "零件名称",
+      "trim": "both"
+    },
+    "material": {
+      "bsonType": "string",
+      "description": "材料名称，如 包铝板",
+      "title": "材料名称",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "materialStatus": {
+      "bsonType": "string",
+      "description": "材料状态/牌号，如 2024-T3",
+      "title": "材料状态",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "materialSpec": {
+      "bsonType": "string",
+      "description": "材料规格，如 0.063in",
+      "title": "材料规格",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "materialStd": {
+      "bsonType": "string",
+      "description": "材料标准，如 AMS-QQ-A-250/5",
+      "title": "材料标准",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "techRequirements": {
+      "bsonType": "string",
+      "description": "技术要求与制造信息",
+      "title": "技术要求",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "domain": {
+      "bsonType": "string",
+      "description": "工艺领域",
+      "title": "领域",
+      "enum": [
+        {
+          "text": "钣金",
+          "value": "sheet"
+        },
+        {
+          "text": "机加",
+          "value": "machining"
+        },
+        {
+          "text": "航电",
+          "value": "avionics"
+        },
+        {
+          "text": "EWIS",
+          "value": "ewis"
+        }
+      ]
+    },
+    "status": {
+      "bsonType": "string",
+      "description": "工艺状态",
+      "title": "状态",
+      "defaultValue": "completed",
+      "enum": [
+        {
+          "text": "已完成",
+          "value": "completed"
+        },
+        {
+          "text": "待审核",
+          "value": "reviewing"
+        },
+        {
+          "text": "已归档",
+          "value": "archived"
+        }
+      ]
+    },
+    "steps": {
+      "bsonType": "array",
+      "description": "AI生成的工序步骤列表",
+      "title": "工序步骤",
+      "defaultValue": [],
+      "items": {
+        "bsonType": "object",
+        "properties": {
+          "id": {
+            "bsonType": "int",
+            "description": "工序序号"
+          },
+          "name": {
+            "bsonType": "string",
+            "description": "工序名称，如 下料"
+          },
+          "description": {
+            "bsonType": "string",
+            "description": "工序详细描述（50-100字）"
+          }
+        }
+      }
+    },
+    "aiModel": {
+      "bsonType": "string",
+      "description": "使用的AI模型名称",
+      "title": "AI模型",
+      "defaultValue": "Qwen-Plus"
+    },
+    "retrievalStrategy": {
+      "bsonType": "string",
+      "description": "检索策略",
+      "title": "检索策略",
+      "defaultValue": "向量检索"
+    },
+    "referenceCount": {
+      "bsonType": "int",
+      "description": "参考示例数量",
+      "title": "参考示例数",
+      "defaultValue": 3,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "accuracy": {
+      "bsonType": "int",
+      "description": "预估准确率（0-100）",
+      "title": "准确率",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "draftId": {
+      "bsonType": "string",
+      "description": "关联的草稿ID（如有）",
+      "title": "草稿ID"
+    },
+    "createdAt": {
+      "bsonType": "timestamp",
+      "description": "创建时间",
+      "title": "创建时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    },
+    "updatedAt": {
+      "bsonType": "timestamp",
+      "description": "更新时间",
+      "title": "更新时间"
+    }
+  }
+}

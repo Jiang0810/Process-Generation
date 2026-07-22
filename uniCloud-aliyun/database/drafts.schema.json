@@ -1,0 +1,126 @@
+{
+  "bsonType": "object",
+  "required": ["userId", "domain"],
+  "permission": {
+    "read": "doc.userId == auth.uid",
+    "create": "auth.uid != null",
+    "update": "doc.userId == auth.uid",
+    "delete": "doc.userId == auth.uid"
+  },
+  "properties": {
+    "_id": {
+      "description": "草稿ID，系统自动生成"
+    },
+    "userId": {
+      "bsonType": "string",
+      "description": "用户ID（uni-id uid）",
+      "title": "用户ID",
+      "forceDefaultValue": {
+        "$env": "uid"
+      }
+    },
+    "partNumber": {
+      "bsonType": "string",
+      "description": "零件图号",
+      "title": "零件图号",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "partName": {
+      "bsonType": "string",
+      "description": "零件名称",
+      "title": "零件名称",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "material": {
+      "bsonType": "string",
+      "description": "材料名称",
+      "title": "材料名称",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "materialStatus": {
+      "bsonType": "string",
+      "description": "材料状态/牌号",
+      "title": "材料状态",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "materialSpec": {
+      "bsonType": "string",
+      "description": "材料规格",
+      "title": "材料规格",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "materialStd": {
+      "bsonType": "string",
+      "description": "材料标准",
+      "title": "材料标准",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "techRequirements": {
+      "bsonType": "string",
+      "description": "技术要求",
+      "title": "技术要求",
+      "defaultValue": "",
+      "trim": "both"
+    },
+    "domain": {
+      "bsonType": "string",
+      "description": "工艺领域",
+      "title": "领域",
+      "enum": [
+        {
+          "text": "钣金",
+          "value": "sheet"
+        },
+        {
+          "text": "机加",
+          "value": "machining"
+        },
+        {
+          "text": "航电",
+          "value": "avionics"
+        },
+        {
+          "text": "EWIS",
+          "value": "ewis"
+        }
+      ]
+    },
+    "aiModel": {
+      "bsonType": "string",
+      "description": "AI模型",
+      "title": "AI模型",
+      "defaultValue": "Qwen-Plus"
+    },
+    "retrievalStrategy": {
+      "bsonType": "string",
+      "description": "检索策略",
+      "title": "检索策略",
+      "defaultValue": "向量检索"
+    },
+    "referenceCount": {
+      "bsonType": "int",
+      "description": "参考示例数量",
+      "title": "参考示例数",
+      "defaultValue": 3
+    },
+    "createdAt": {
+      "bsonType": "timestamp",
+      "description": "创建时间",
+      "title": "创建时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    },
+    "updatedAt": {
+      "bsonType": "timestamp",
+      "description": "更新时间",
+      "title": "更新时间"
+    }
+  }
+}

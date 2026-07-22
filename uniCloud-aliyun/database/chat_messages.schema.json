@@ -1,0 +1,63 @@
+{
+  "bsonType": "object",
+  "required": ["userId", "content"],
+  "permission": {
+    "read": "doc.userId == auth.uid",
+    "create": "auth.uid != null",
+    "update": false,
+    "delete": "doc.userId == auth.uid"
+  },
+  "properties": {
+    "_id": {
+      "description": "消息ID，系统自动生成"
+    },
+    "userId": {
+      "bsonType": "string",
+      "description": "用户ID（uni-id uid）",
+      "title": "用户ID",
+      "forceDefaultValue": {
+        "$env": "uid"
+      }
+    },
+    "role": {
+      "bsonType": "string",
+      "description": "消息角色",
+      "title": "角色",
+      "defaultValue": "user",
+      "enum": [
+        {
+          "text": "用户",
+          "value": "user"
+        },
+        {
+          "text": "助手",
+          "value": "assistant"
+        },
+        {
+          "text": "系统",
+          "value": "system"
+        }
+      ]
+    },
+    "content": {
+      "bsonType": "string",
+      "description": "消息内容",
+      "title": "内容",
+      "trim": "both"
+    },
+    "isAutoReply": {
+      "bsonType": "bool",
+      "description": "是否为自动回复",
+      "title": "自动回复",
+      "defaultValue": false
+    },
+    "createdAt": {
+      "bsonType": "timestamp",
+      "description": "创建时间",
+      "title": "创建时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    }
+  }
+}
